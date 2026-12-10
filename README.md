@@ -58,7 +58,7 @@ Both files are plain TOML, safe to edit by hand at any time — changes apply **
 |---|---|
 | `gui_button_style` | `0` = modern look, `1` = vanilla-style buttons |
 | `enable_animations` | Interface open/close animations |
-| `show_tips` | `1` = show the in-game tip about the editor |
+| `show_tips` | `1` = show a one-time tip with the AvalonBase download link when AvalonBase is missing |
 
 ## 💡 Good to know
 
@@ -146,7 +146,7 @@ MIT — Huziyang520
 |---|---|
 | `gui_button_style` | `0` = 现代风格，`1` = 原版风格按钮 |
 | `enable_animations` | 界面开/关动画 |
-| `show_tips` | `1` = 进世界时提示一次编辑界面的用法 |
+| `show_tips` | `1` = 未安装 AvalonBase 时，进世界提示一次下载地址 |
 
 ## 💡 使用须知
 

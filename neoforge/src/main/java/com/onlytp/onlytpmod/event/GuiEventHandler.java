@@ -1,6 +1,7 @@
 package com.onlytp.onlytpmod.event;
 
 import com.onlytp.onlytpmod.AvalonLink;
+import com.onlytp.onlytpmod.ConfigNotice;
 import com.onlytp.onlytpmod.Constants;
 import com.onlytp.onlytpmod.config.OnlyTPConfig;
 import com.onlytp.onlytpmod.gui.ConfigScreenEntry;
@@ -11,6 +12,7 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -21,6 +23,11 @@ public class GuiEventHandler {
 
     public static void register() {
         NeoForge.EVENT_BUS.addListener(GuiEventHandler::onScreenInit);
+        NeoForge.EVENT_BUS.addListener(GuiEventHandler::onClientLogin);
+    }
+
+    private static void onClientLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        ConfigNotice.show(event.getPlayer());
     }
 
     public static void onScreenInit(ScreenEvent.Init.Post event) {
