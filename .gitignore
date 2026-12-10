@@ -21,3 +21,6 @@ build
 # other
 eclipse
 run
+
+# vendored compile-only jars
+libs

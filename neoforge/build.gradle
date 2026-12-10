@@ -39,8 +39,8 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
 
-    implementation fileTree(project.file("../../../AvalonBase/26.3/neoforge/build/libs")) {
-        include "avalonbase-neoforge-26.3-1.5.1.jar"
+    implementation fileTree(project.file("../../../AvalonBase/master/neoforge/build/libs")) {
+        include "avalonbase-neoforge-26.4-1.5.1.264.jar"
         exclude "*-sources.jar"
         exclude "*-javadoc.jar"
     }

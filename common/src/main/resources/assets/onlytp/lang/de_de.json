@@ -25,7 +25,7 @@
   "message.onlytp.blocked": "Only TP: Dieser Befehl wurde deaktiviert!",
   "message.onlytp.blocked_gamemode": "Das Umschalten des Spielmodus wurde vom Admin deaktiviert!",
   "message.onlytp.selector_blocked": "Only TP: Ziel-Selektoren sind nicht erlaubt!",
-  "message.onlytp.notice_config_ui": "Only TP: Die visuelle Konfigurationsoberfläche benötigt AvalonBase oder Cloth Config API. Dieser Hinweis lässt sich in der Oberfläche oder der Konfigurationsdatei abschalten.",
+  "message.onlytp.notice_config_ui": "Only TP: Die visuelle Konfigurationsoberfläche benötigt AvalonBase. Dieser Hinweis lässt sich in der Oberfläche oder der Konfigurationsdatei abschalten.",
   "onlytp.feedback": "Alternative Feedback-Adresse",
   "gui.onlytp.mode_label": "Modus:",
   "onlytp.configuration.section.onlytp.common.toml": "Common settings",

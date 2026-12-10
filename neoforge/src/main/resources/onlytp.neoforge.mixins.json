@@ -4,9 +4,10 @@
     "package": "com.onlytp.onlytpmod.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
+        "CommandsMixin"
     ],
     "client": [
-        "ClientSuggestionProviderMixin"
+        "ClientSuggestionContextMixin"
     ],
     "server": [
     ],

@@ -1,5 +1,6 @@
 package com.onlytp.onlytpmod;
 
+import com.camelot.config.ConfigEnums;
 import com.camelot.fabric.FabricConfigs;
 import com.camelot.net.CamelotNet;
 import com.mojang.logging.LogUtils;
@@ -16,6 +17,7 @@ public class OnlyTPMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ConfigEnums.register(Constants.MOD_ID, "mode", com.onlytp.onlytpmod.config.FcapMode.class);
         FabricConfigs.register(OnlyTPConfig.all());
         CamelotNet.register(OnlyTPConfig.CONFIG, OnlyTPMod::resendCommands);
 

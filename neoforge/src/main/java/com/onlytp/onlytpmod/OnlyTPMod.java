@@ -16,7 +16,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.CommandEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import org.slf4j.Logger;
@@ -43,13 +42,6 @@ public class OnlyTPMod {
         }
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             server.getCommands().sendCommands(player);
-        }
-    }
-
-    @SubscribeEvent
-    public void onCommand(CommandEvent event) {
-        if (CommandLogic.shouldCancel(event.getParseResults())) {
-            event.setCanceled(true);
         }
     }
 

@@ -169,13 +169,15 @@ public class OnlyTPScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
 
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        super.extractBackground(graphics);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         mouseX = (int) anim.localX(mouseX, width);
         mouseY = (int) anim.localY(mouseY, height);
@@ -253,7 +255,7 @@ public class OnlyTPScreen extends Screen {
             if (suspended) anim.resume(graphics, width, height);
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
 
         if (!theme.vanillaButtons() && theme instanceof ModernTheme modern) {
             ButtonFrames.render(graphics, this, modern.palette());
@@ -262,7 +264,7 @@ public class OnlyTPScreen extends Screen {
         boolean showHand = false;
         if (canEdit) {
             for (var w : children()) {
-                if (w instanceof ThemedButton btn && btn.active && btn.isHoveredOrFocused()) {
+                if (w instanceof ThemedButton btn && btn.active && (btn.isHovered() || btn.isFocused())) {
                     showHand = true;
                     break;
                 }
@@ -370,7 +372,7 @@ public class OnlyTPScreen extends Screen {
                 if (hoveredRow < bl.size()) {
                     playClickSound();
                     bl.remove(hoveredRow);
-                    blScroll = Mth.clamp(blScroll, 0, Math.max(0, bl.size() - MAX_VISIBLE_ITEMS));
+                    blScroll = Math.clamp(blScroll, 0, Math.max(0, bl.size() - MAX_VISIBLE_ITEMS));
                     blAnim.setTarget(blScroll);
                     hoveredRow = -1;
                     return true;
@@ -381,7 +383,7 @@ public class OnlyTPScreen extends Screen {
     }
 
     private void playClickSound() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
     @Override
@@ -393,7 +395,7 @@ public class OnlyTPScreen extends Screen {
                 int listStartY = 120;
                 int top = yo(listStartY) - 8, bot = yo(listStartY + MAX_VISIBLE_ITEMS * LIST_ITEM_H) - 8;
                 if (mouseY >= top && mouseY < bot) {
-                    blScroll = Mth.clamp(blScroll - (int) Math.signum(scrollY), 0, bl.size() - MAX_VISIBLE_ITEMS);
+                    blScroll = Math.clamp(blScroll - (int) Math.signum(scrollY), 0, bl.size() - MAX_VISIBLE_ITEMS);
                     blAnim.setTarget(blScroll);
                     return true;
                 }

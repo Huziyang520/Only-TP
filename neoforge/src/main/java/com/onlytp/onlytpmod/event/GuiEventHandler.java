@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -45,11 +45,11 @@ public class GuiEventHandler {
                 btn -> Component.empty()
         ) {
             @Override
-            public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+            public void extractContents(GuiGraphicsExtractor graphics) {
                 extractDefaultSprite(graphics);
                 int ox = getX() + (getWidth() - 16) / 2;
                 int oy = getY() + (getHeight() - 16) / 2;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTON_TEXTURE, ox, oy, 0.0F, 0.0F, 16, 16, 16, 16);
+                graphics.blit(GuiPipeline.TEXTURED, BUTTON_TEXTURE, ox, oy, 0.0F, 0.0F, 16, 16, 16, 16);
             }
         });
     }

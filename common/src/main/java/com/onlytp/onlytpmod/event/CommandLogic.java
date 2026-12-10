@@ -1,6 +1,5 @@
 package com.onlytp.onlytpmod.event;
 
-import com.mojang.brigadier.ParseResults;
 import com.onlytp.onlytpmod.config.OnlyTPConfig;
 import com.onlytp.onlytpmod.util.ModMsg;
 import net.minecraft.commands.CommandSourceStack;
@@ -10,25 +9,10 @@ import net.minecraft.server.permissions.Permissions;
 
 public class CommandLogic {
 
-    public static boolean shouldCancel(ParseResults<CommandSourceStack> parseResults) {
-        if (OnlyTPConfig.isDisabled()) return false;
-        CommandSourceStack source = parseResults.getContext().getSource();
-        String raw = parseResults.getReader().getString();
-        String cmd = resolveCommandName(parseResults, raw);
-        return handle(source, raw, cmd);
-    }
-
     public static boolean shouldCancel(CommandSourceStack source, String raw) {
         if (OnlyTPConfig.isDisabled()) return false;
         String cmd = resolveCommandNameFromRaw(raw);
         return handle(source, raw, cmd);
-    }
-
-    private static String resolveCommandName(ParseResults<CommandSourceStack> parse, String raw) {
-        if (!parse.getContext().getNodes().isEmpty()) {
-            return parse.getContext().getNodes().get(0).getNode().getName();
-        }
-        return resolveCommandNameFromRaw(raw);
     }
 
     private static String resolveCommandNameFromRaw(String raw) {

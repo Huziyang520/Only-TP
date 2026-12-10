@@ -15,7 +15,7 @@ public final class ButtonFrames {
             if (!(child instanceof ThemedButton btn)) {
                 continue;
             }
-            int frame = btn.active && btn.isHoveredOrFocused() ? palette.accent : palette.border;
+            int frame = btn.active && (btn.isHovered() || btn.isFocused()) ? palette.accent : palette.border;
             int x = btn.getX();
             int y = btn.getY();
             int w = btn.getWidth();
